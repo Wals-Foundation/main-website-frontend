@@ -27,7 +27,21 @@ const FeaturedCauses: React.FC<{
                 <SectionHeader className="mx-auto w-fit" text="Featured Causes" />
                 <HeadingLarge className="mt-4 sm:mt-6 text-center mx-auto" text="Causes we are passionate about" />
                 <Text className="mt-4 sm:mt-6 text-center mx-auto" text="Help us bring education, healthcare, and economic opportunities to underserved communities. Every donation creates lasting change." />
-                <SuspenseWrapper>
+                <SuspenseWrapper
+                    fallback={
+                        <div className="w-full mt-8">
+                            {communities.length > 0 ? communities.map((cause) => (
+                                <article key={cause.id} className="mb-4">
+                                    <h3 className="text-xl font-medium">{cause.name}</h3>
+                                    <p className="mt-4">{cause.introduction}</p>
+                                    <p className="mt-4">{cause.impact}</p>
+                                </article>
+                            )) : (
+                                <p className="text-center">Featured causes are currently unavailable.</p>
+                            )}
+                        </div>
+                    }
+                >
                     <CauseTabs
                         className="w-full mt-8"
                         backgroundColorClass="bg-background"

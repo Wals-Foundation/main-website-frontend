@@ -16,6 +16,7 @@ const PageFooter: React.FC<{
     const contact = !isStrapiError(contactResult) ? contactResult : undefined
     const socialMediaResult = await fetchSocialMedia()
     const socialMedia = !isStrapiError(socialMediaResult) ? socialMediaResult : []
+    const currentYear = new Date().getFullYear()
 
     return (
         <footer className={`mx-horizontal mt-section mb-16 ${className ?? ""}`}>
@@ -35,8 +36,10 @@ const PageFooter: React.FC<{
                     socialMedia={socialMedia}
                 />
             </div>
-            <div className="py-8">
-                <TextSmall text="© 2024 We Are Liberating Societies Foundation. All rights reserved." />
+            <div className="py-8 space-y-1">
+                <TextSmall text={`© ${currentYear} WALS Foundation — We Are Liberating Societies Foundation. All rights reserved.`} />
+                <TextSmall text="Ghana NPOS License No: DSW/9885" />
+                <TextSmall text="GA-098-8910 Olympics Street, Accra, Ghana" />
             </div>
         </footer>
     );
