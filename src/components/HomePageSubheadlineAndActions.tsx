@@ -22,7 +22,7 @@ const HomePageSubheadlineAndActions: React.FC<{
                 <WebsiteLink key={2} link={`/about`}>
                     <TonalButton
                         className="w-full sm:w-auto"
-                        title="Lean more"
+                        title="Learn more"
                     />
                 </WebsiteLink>,
             ]} />
